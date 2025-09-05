@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>رسالة - أسلوب الرسالة القديمة</title>
+        <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Lateef&display=swap" rel="stylesheet">
+        <style>
+            :root{--paper:#f6ecd6;--ink:#2b1f12;--edge:#d6c19a}
+            html,body{height:100%;margin:0;padding:0;background: radial-gradient(circle at 10% 10%, #f8f3e6 0%, #efe6cf 25%, #efe3c8 50%, #e9dcc2 100%);font-family: 'Amiri', Georgia, serif;color:var(--ink)}
+            .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
+            .paper{background:var(--paper);width:900px;max-width:95%;padding:48px 64px;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,0.25), inset 0 0 40px rgba(255,255,255,0.6);border:6px solid rgba(214,193,154,0.55);position:relative}
+            /* subtle paper texture */
+            .paper::before{content:'';position:absolute;inset:0;border-radius:6px;background-image:linear-gradient(transparent, rgba(0,0,0,0.015));pointer-events:none;mix-blend-mode:multiply}
+            header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+            .seal{font-family:'Lateef', cursive;font-size:14px;padding:6px 12px;border-radius:999px;border:1px dashed rgba(0,0,0,0.08);background:linear-gradient(#fff0,#0000)}
+            .date{font-size:14px;opacity:0.85}
+            .message{white-space:pre-wrap;line-height:2;font-size:20px}
+            .signature{display:block;margin-top:28px;text-align:left;font-weight:700;font-size:18px}
+            /* stamp */
+            .stamp{position:absolute;left:28px;top:28px;transform:rotate(-12deg);opacity:0.14;font-size:60px}
+            /* antique edges */
+            .paper{background-image:repeating-linear-gradient(135deg, rgba(0,0,0,0.01) 0 1px, transparent 1px 40px)}
+            /* small controls */
+            .controls{display:flex;gap:8px;position:absolute;right:20px;bottom:20px}
+            .btn{background:transparent;border:1px solid rgba(0,0,0,0.08);padding:8px 12px;border-radius:6px;cursor:pointer;font-size:14px}
+            @media (max-width:520px){.paper{padding:24px}.message{font-size:18px}}
+        </style>
+    </head>
+
+    <body>
+        <div id="passwordForm">
+            <h2>Please enter the password to access this page:</h2>
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="checkPassword()">Submit</button>
+            <p id="errorMessage" style="color: red; display: none;">Incorrect password. Try again.</p>
+        </div>
+        <div id="restrictedContent" style="display: none;">
+            <div class="wrap">
+                <article class="paper" role="article" aria-label="رسالة قديمة">
+                    <div class="stamp">ختم</div>
+                    <header>
+                        <div class="seal">تنويه</div>
+                        <div class="date">المحرر: عبدالمحسن</div>
+                    </header>
+
+                    <div class="message">'' تنويه هذه الرساله كانت ستتسلم لكي يداً بيد لكنني تفاجأت عندما علمت ان موعد دخول الجامعه في  شهر ١٠ وليس ٩             ولم استطع مسحها بكل بساطه بعد ان وضعت بها كل ما لدي من وقت وشجاعه ومشاعر لكتابة هذه الرساله منذ اخر مره تكلمنا فيها'' " تنويه اخر ارجوكِ لاتردي علي هذه الرساله حتي لا نضيع كل الوقت والجهد المبذول في تلك ال  ٩٥ يوم تقريبا " الي العزيزه / رقية أسعد اعلم انني لست من المفترض لي الحديث معك لكنني لم استطع منع نفسي من تهنئتك بعيد ميلادك ليس فقط لأنني لم استطع ان اهنئك به العام الماضي لكن لأنه ايضاً عامك الأول الذي تعرفين فيه مشاعري تجاهك واعلم ايضاً ان الاحتفال بعيد الميلاد غير جائز شرعاً لكن هذا لا يعد احتفالا انما فقط رساله تهنئه من قلبي في امل ان تصل الي قلبك .. واعتذر لأنني اخلفت بوعدي لكِ وتحدثت اليكِ مع العلم انكِ قلتها  لي بلسانك"اذا تحدثت الي مرهً اخري سأقتلك"       ولكنني كشخص اكبر منكِ عمراً سأتحمل مسؤوليه فعلتي هذه .. في النهايه اتمني لكي عاماً سعيداً وحياة سعيده و احبك الله الذي احببتني فيه واحبني فيكِ   .. المخلص دائما وابداً وحتي بعد التخرج والله عبدالمحسن</div>
+                    <span class="signature">المخلص: عبدالمحسن</span>
+
+                    <div class="controls">
+                        <button class="btn" onclick="window.print()">طباعة</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <script>
+            const correctPassword = 'ميمي';
+
+            function checkPassword() {
+                const password = document.getElementById('password').value;
+
+                if (password === correctPassword) {
+                    // Grant access
+                    document.getElementById('passwordForm').style.display = 'none';
+                    document.getElementById('restrictedContent').style.display = 'block';
+                } else {
+                    // Show error
+                    document.getElementById('errorMessage').style.display = 'block';
+                }
+            }
+        </script>
+    </body>
+</html>
